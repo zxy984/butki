@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Butki ❤️</title>  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef7, #e8d7ff);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .hearts span {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.4);
+      animation: float 8s linear infinite;
+      font-size: 25px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(15px);
+      border-radius: 35px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 2s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      animation: bounce 3s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      background: linear-gradient(to right, #ff4d88, #ff66b3, #b366ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .middle-box {
+      margin-top: 60px;
+      padding: 50px 30px;
+      border-radius: 30px;
+      background: linear-gradient(to right, #ffe0ef, #fff0f8, #f2e6ff);
+      animation: pulse 3s infinite;
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.7);
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.02);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .middle-box h2 {
+      font-size: 45px;
+      color: #ff4d88;
+      margin-bottom: 20px;
+    }
+
+    .middle-box p {
+      font-size: 28px;
+      color: #555;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .memories {
+      margin-top: 70px;
+    }
+
+    .memories h2 {
+      font-size: 45px;
+      color: #ff4d88;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: 0.4s;
+      font-size: 22px;
+      color: #555;
+    }
+
+    .card:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .gallery {
+      margin-top: 70px;
+    }
+
+    .gallery h2 {
+      font-size: 45px;
+      color: #ff4d88;
+      margin-bottom: 40px;
+    }
+
+    .gallery-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .emoji-box {
+      height: 180px;
+      border-radius: 25px;
+      background: linear-gradient(to bottom right, #ffd6ea, #ffeaf4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 80px;
+      transition: 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .emoji-box:hover {
+      transform: scale(1.08) rotate(5deg);
+    }
+
+    .final {
+      margin-top: 80px;
+      padding: 50px 30px;
+      background: white;
+      border-radius: 35px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      animation: pulse 4s infinite;
+    }
+
+    .final h2 {
+      font-size: 45px;
+      color: #ff4d88;
+      margin-bottom: 25px;
+    }
+
+    .final p {
+      font-size: 26px;
+      color: #555;
+      line-height: 1.9;
+      margin-bottom: 35px;
+    }
+
+    button {
+      padding: 18px 45px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(to right, #ff4d88, #ff66b3, #b366ff);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .ending {
+      margin-top: 50px;
+      animation: bounce 3s infinite;
+    }
+
+    .ending p {
+      margin-top: 10px;
+      color: #666;
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 50px;
+      }
+
+      .hero p,
+      .middle-box p,
+      .final p {
+        font-size: 20px;
+      }
+
+      .middle-box h2,
+      .memories h2,
+      .gallery h2,
+      .final h2 {
+        font-size: 35px;
+      }
+    }
+  </style></head>
+<body>  <div class="hearts">
+    <span style="left:5%; animation-delay:0s;">❤️</span>
+    <span style="left:15%; animation-delay:2s;">💖</span>
+    <span style="left:25%; animation-delay:4s;">💕</span>
+    <span style="left:35%; animation-delay:1s;">❤️</span>
+    <span style="left:45%; animation-delay:3s;">💌</span>
+    <span style="left:55%; animation-delay:5s;">🌸</span>
+    <span style="left:65%; animation-delay:2s;">✨</span>
+    <span style="left:75%; animation-delay:4s;">💖</span>
+    <span style="left:85%; animation-delay:1s;">❤️</span>
+  </div>  <div class="container"><div class="hero">
+  <div style="font-size:90px;">💖</div>
+
+  <h1>Dear Butki 🌸</h1>
+
+  <p>
+    I know I hurt you... and I truly regret it.<br>
+    You are really special to me,<br>
+    and seeing you upset hurts me too.
+  </p>
+</div>
+
+<div class="middle-box">
+  <h2>You Deserve Happiness ✨</h2>
+
+  <p>
+    “Maybe I made mistakes...<br>
+    but my feelings for you were always real.”
+  </p>
+</div>
+
+<div class="memories">
+  <h2>Little Things I’ll Never Forget 💕</h2>
+
+  <div class="cards">
+    <div class="card">Your smile makes everything feel better ✨</div>
+    <div class="card">Every random conversation with you mattered 💌</div>
+    <div class="card">Even your anger felt cute sometimes 😅</div>
+    <div class="card">You became a beautiful part of my life ❤️</div>
+  </div>
+</div>
+
+<div class="gallery">
+  <h2>Aesthetic Feelings 🌷</h2>
+
+  <div class="gallery-box">
+    <div class="emoji-box">🌸</div>
+    <div class="emoji-box">✨</div>
+    <div class="emoji-box">💌</div>
+    <div class="emoji-box">🌙</div>
+  </div>
+</div>
+
+<div class="final">
+  <h2>One Last Thing... 🤍</h2>
+
+  <p>
+    No matter what happens,<br>
+    I’ll always respect you, care for you,<br>
+    and wish the best for you.<br><br>
+
+    But if possible...
+    maybe give me one chance to make things right again ❤️
+  </p>
+
+  <button onclick="showMessage()">
+    Can We Smile Again? 💖
+  </button>
+
+  <div id="popup" style="display:none; margin-top:30px; animation:fadeIn 1s ease;">
+    <div style="background:linear-gradient(to right,#ff4d88,#ff85c1,#c084ff); padding:25px; border-radius:25px; color:white; font-size:24px; line-height:1.8; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+      Thank you for reading this, Butki ❤️<br>
+      No matter what happens...<br>
+      you will always be special ✨🌸
+    </div>
+  </div>
+</div>
+
+<div class="ending">
+  <div style="font-size:70px;">🌹</div>
+  <p>Made only for Butki, with real feelings ❤️</p>
+</div>
+
+  </div>  <script>
+    function showMessage() {
+      document.getElementById('popup').style.display = 'block'
+    }
+  </script></body>
+</html>
